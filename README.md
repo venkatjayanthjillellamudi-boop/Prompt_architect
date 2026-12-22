@@ -52,6 +52,18 @@ The workflow explicitly separates **prompt creation**, **project execution**, an
 - [Validation script](scripts/check_repo.py) — local structural integrity checks with no third-party dependencies.
 - [Unit tests](tests/test_check_repo.py) — check the local validation utilities.
 
+## Benchmark Results
+
+| Benchmark | Task | Baseline | Prompt Architect | Change |
+|---|---|---:|---:|---:|
+| [001](evals/results/benchmark-001/results.md) | Content generation | 85 | 85 | 0 |
+| [002](evals/results/benchmark-002/results.md) | Engineering planning | 78 | 84 | +6 |
+| [003](evals/results/benchmark-003/results.md) | Product design and discovery | 80 | 85 | +5 |
+
+All scores are out of 100 under task-specific rubrics. Each benchmark includes collected output evidence (chat exports or manually collected transcripts), evaluation details, limitations, and SHA-256 integrity checksums.
+
+These are preliminary, manually scored, unblinded single-task comparisons. Exact model/settings and other controls were not fully verified; results do not establish generalized superiority, native skill compatibility, or production readiness. The third benchmark also records a lower requirements-discovery subscore despite its higher overall score.
+
 ## Validate locally
 
 With Python 3.10+:
@@ -72,7 +84,7 @@ No network requests are made by these commands. Structural tests do not establis
 - Keep security enforcement in tools/application layers, not only in prompts.
 - Prefer adaptation and measured improvement over universal prompt formulas.
 
-This is an evidence-informed framework, not a certified standard. No prompt guarantees factual accuracy, tool access, safe autonomy or perfect instruction following. Cross-model effectiveness must be assessed with real evaluations; no comparative performance claims are made in this release.
+This is an evidence-informed framework, not a certified standard. No prompt guarantees factual accuracy, tool access, safe autonomy or perfect instruction following. Cross-model effectiveness must be assessed with further evaluations; the preliminary comparisons above do not establish general performance claims.
 
 ## Contributing
 
