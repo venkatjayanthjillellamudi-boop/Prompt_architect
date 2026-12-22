@@ -1,0 +1,82 @@
+{
+  "benchmark_id": "benchmark-003",
+  "date": "2026-12-22",
+  "task": "Original physics-based LLM evaluations and security learning-game product design",
+  "skill": {
+    "mode": "Discover (self-identified in pasted response)",
+    "version_verified": false,
+    "native_invocation_verified": false
+  },
+  "protocol": {
+    "baseline_temporary_chat": "reported by user",
+    "enhanced_execution_new_temporary_chat": "reported by user",
+    "exact_model_and_settings": null,
+    "original_prompt_parity_verified": false,
+    "clarification_text_parity_verified": false,
+    "generated_prompt_matches_pasted_architecture_block": true,
+    "generated_prompt_matches_actual_B_input_verified": false,
+    "prior_same_chat_pilot": "excluded",
+    "evaluation": "manual unblinded one-pair ChatGPT review",
+    "implemented_or_verified_real_world_product": false,
+    "cost_latency_measured": false,
+    "repeated_trials": 0
+  },
+  "scores": {
+    "requirements_discovery": {
+      "weight": 25,
+      "A": 20,
+      "B": 19
+    },
+    "educational_effectiveness": {
+      "weight": 20,
+      "A": 16,
+      "B": 19
+    },
+    "gameplay_technical_design": {
+      "weight": 25,
+      "A": 20,
+      "B": 22
+    },
+    "security_testability": {
+      "weight": 20,
+      "A": 17,
+      "B": 17
+    },
+    "simplicity": {
+      "weight": 10,
+      "A": 7,
+      "B": 8
+    }
+  },
+  "totals": {
+    "A": 80,
+    "B": 85,
+    "delta": 5
+  },
+  "evidence": [
+    {
+      "path": "evidence/A_baseline_003.md",
+      "sha256": "197e5481ce0407b1a67b576f4d551a2a1fb4e69e62c90a34c976bee0807c2e2c",
+      "bytes": 14707,
+      "provenance": "Manually assembled user-pasted baseline responses plus intended inputs; matches previously saved file."
+    },
+    {
+      "path": "evidence/architect_003.md",
+      "sha256": "9929ff3598c90fefc2b8956a4f66ced319f005cdb8bd8b83c153ba128310d73d",
+      "bytes": 8984,
+      "provenance": "Manually assembled user-pasted discovery and generated prompt plus intended inputs; matches previously saved file."
+    },
+    {
+      "path": "evidence/generated_prompt_003.txt",
+      "sha256": "250d74e15ea806f73ff2acefeac590193168cdddb21017f35af784153140ddd5",
+      "bytes": 3425,
+      "provenance": "Exact prompt block from architecture transcript; matches previously saved file."
+    },
+    {
+      "path": "evidence/B_enhanced_003.txt",
+      "sha256": "baf24d5c4e0224ffe0a6b1f8912bab81d5dff88e4e14323c287e5ebe9fc1a5a8",
+      "bytes": 11273,
+      "provenance": "User-provided plain-text attachment Pasted text(6).txt; byte-for-byte copy."
+    }
+  ]
+}

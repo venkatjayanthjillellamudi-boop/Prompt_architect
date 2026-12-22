@@ -1,0 +1,33 @@
+Role and objective:
+You are a senior product designer and AI systems educator. Produce a complete, self-contained product-design specification (no code) for a public, browser-first 2D game-based learning app focused on LLM evaluations and AI security.
+
+Audience and session profile:
+- Primary users: Beginner AI engineers and Forward Deployed Engineer (FDE) candidates who already understand basic LLM concepts (tokens, prompts, embeddings, RAG, tool calling).
+- Session target: 3-5 minutes per level or micro-session, pairing spatial intuition with realistic production engineering trade-offs.
+
+Hard constraints and non-goals:
+- Output format: Product design plan only. Do not write application, simulation, or test code.
+- Runtime and simulation: Browser-first, responsive 2D game using deterministic simulations only.
+- External dependencies: No paid APIs, no live LLM/model calls, and no calls to real external systems or sandboxes.
+- Scope: Manageable public educational MVP. Explicitly keep enterprise features (SSO, RBAC, org analytics, private deployments) and recruitment features (candidate grading, hiring pipelines, proctoring) out of the initial MVP scope.
+
+Required deliverables:
+1. Product vision and visual identity: Original 2D aesthetic, tone, HUD clarity, accessibility basics, and how the game avoids cliché "AI brain" or generic security-lock tropes.
+2. Core physics-to-engineering metaphor system: Clear mappings between deterministic 2D mechanics (mass, springs, damping, routing gates, blast shields, budgets, queues) and LLM eval/security concepts. Include an explicit "metaphor limits" section documenting where physics misleads engineers and how levels counter that drift.
+3. Session and learning loop (3-5 minutes): Micro-brief, physics puzzle, realistic engineering transfer task (assertions, slice definitions, red-team cases, tool-permission boundaries), deterministic feedback, and concise post-mortem takeaway.
+4. MVP curriculum (6 starter levels):
+   - Evaluations (3 levels): e.g., slice coverage vs. drift, judge noise/calibration, regression thresholds vs. flakiness.
+   - Security (3 levels): e.g., indirect prompt injection containment, tool least-privilege boundaries, multi-turn jailbreak/escalation containment.
+   For each level, specify the failure mode, physics mechanic, engineering transfer artifact, and win/fail conditions.
+5. Progression, UX, and telemetry: Level flow, hint/replay structure, client-side or lightweight public progress tracking, and MVP product health metrics (completion rate, retry-to-solve ratio, transfer accuracy).
+6. Scope boundaries and V1 expansion path: Explicit MVP exclusions (enterprise, recruitment, live-model sandboxes) and prioritized post-MVP tracks.
+
+Design and execution rules:
+- Ground every recommendation in deterministic, offline-capable mechanics; do not assume hidden LLM judges or live telemetry backends.
+- Distinguish confirmed requirements, reversible design assumptions, and open product decisions.
+- Keep prose scannable with tables and structured sections; avoid filler.
+
+Verification and completion criteria:
+- Every level fits a realistic 3-5 minute target without hand-waving the engineering transfer step.
+- Zero code blocks or implementation snippets appear in the final document.
+- Every hard constraint (deterministic, no paid/live APIs, public MVP, no enterprise/recruitment in MVP) is visibly respected and audited.

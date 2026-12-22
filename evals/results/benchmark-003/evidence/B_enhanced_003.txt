@@ -1,0 +1,108 @@
+# Product Design Specification: *Gate & Gradient* (Working Title)
+
+A deterministic, browser-first 2D puzzle game for teaching LLM evaluations and AI security trade-offs to beginner AI engineers and Forward Deployed Engineer (FDE) candidates.
+
+### Requirement Epistemic Ledger
+
+| Category | Items |
+| :--- | :--- |
+| **Confirmed Requirements** | Public browser-first 2D game; deterministic simulation only; zero paid/live APIs or external sandboxes; 3–5 minute micro-sessions; audience assumes baseline LLM/RAG/tool-calling literacy; 6-level MVP (3 evals, 3 security); no code blocks in spec; no enterprise (SSO, RBAC, org analytics, private deployments) or recruitment (grading, pipelines, proctoring) in MVP. |
+| **Reversible Design Assumptions** | Physical metaphor pairings (e.g., springs for judge calibration, blast shields for tool scopes); fixed 3-phase session budget (60s brief/puzzle, 90s transfer, 60s post-mortem); client-side `localStorage` + JSON export/import persistence; fixed-timestep 60 Hz canvas simulation. |
+| **Open Product Decisions** | Final public title and domain; whether transfer artifacts use declarative JSON/YAML schema forms vs. visual rule builders; whether level order is linear or split into parallel Eval/Security tracks; mobile/touch ergonomics for multi-gate routing. |
+
+---
+
+## 1. Product Vision and Visual Identity
+
+### Aesthetic & Tone
+* **Theme:** *Field Telemetry & Pneumatic Bench* — an industrial calibration desk inspired by oscilloscopes, drafting vellum, and transit-map routing boards.
+* **Anti-Cliché Rule:** Zero glowing brains, neural webs, hooded hackers, or padlocks. Every threat is a measurable flow anomaly (untrusted payload dye, over-massed packet, uncalibrated sensor) and every defense is an engineering constraint (collimator, pressure relief valve, allow-listed manifold).
+* **Tone:** Matter-of-fact, slightly wry systems-engineering voice ("A 94% macro score hid a 0% billing-refund slice").
+
+### HUD & Accessibility
+* **Single-Screen Budget:** Top bar holds Level ID, 3-phase progress pill, and Budget/Latency meter; bottom/side dock holds only the active controls (gates, weights, or rule chips).
+* **Color + Shape Redundancy:** Payloads encode trust and slice via both hue (Okabe-Ito colorblind-safe palette) and silhouette (circle = user query, diamond = retrieved chunk, chevron = tool call, jagged hex = tainted/adversarial carrier).
+* **Motion & Input:** Respects reduced-motion preferences by swapping spring bounce for crisp step transitions; full keyboard navigation (`Tab`, arrow nudges, `Space` run/pause) alongside pointer drag.
+
+---
+
+## 2. Core Physics-to-Engineering Metaphor System
+
+| Physics Mechanic | Deterministic Behavior | Eval / Security Mapping |
+| :--- | :--- | :--- |
+| **Mass & Momentum** | Heavier packets resist deflection and hit harder on impact. | Context length, ambiguity, or high-blast-radius side effects. |
+| **Springs & Damping** | Restoring force pulls a needle toward target; damping curbs oscillation. | Judge calibration, rubric stability, and variance reduction. |
+| **Routing Gates & Filters** | Binary/threshold splitters divert packets by tag, weight, or bounds. | Slice routing, confidence thresholds, and input/output guardrails. |
+| **Blast Shields & Bulkheads** | Static barriers block kinetic transfer across compartments. | Tool least-privilege scopes, sandboxing, and data-plane isolation. |
+| **Budgets & Queues** | Finite reservoir and FIFO/bounded buffers drop or delay overflow. | Token/latency/cost SLOs, rate limits, and retry amplification. |
+| **Dye / Tracer Tags** | Immutable origin stamps carried through collisions and splits. | Provenance tracking (system vs. user vs. retrieved RAG source). |
+
+### Metaphor Limits & Anti-Drift Controls
+Physics is a lossy analog for probabilistic software. Levels explicitly counter five failure modes:
+
+1. **Conservation of Mass vs. Hallucination:** Real packets don't spontaneously invent facts. *Counter:* "Fabrication vents" spawn synthetic decoy mass inside ungrounded RAG chutes to show that output volume is not ground truth.
+2. **Spatial Locality vs. Context Blending:** Physical walls stop balls cleanly; prompt tokens mix globally. *Counter:* "Bleed mist" leaks a small percentage of tracer dye across adjacent lanes unless an explicit delimiter/isolation rule strips it.
+3. **Static Thresholds vs. Distribution Shift:** A fixed gate angle fails when incoming mass shifts. *Counter:* Mid-run regime toggles introduce unlabelled drift waves so players must add slice assertions rather than hardcoding one cutoff.
+4. **Binary Impact vs. Graduated Harm:** Collisions look all-or-nothing, whereas security failures compound. *Counter:* Cumulative "ledger damage" tracks silent exfiltration separately from immediate crashes.
+5. **Deterministic Replay vs. Flaky Evals:** A single physics run can look conclusive. *Counter:* Every level runs a deterministic multi-seed batch (e.g., 12 fixed seeds) with visible seed-variance bars.
+
+---
+
+## 3. Session and Learning Loop (3–5 Minutes)
+
+Each micro-session is paced to ~240 seconds with deterministic scoring (no LLM calls, no server round-trips):
+
+1. **Micro-Brief (0:00–0:40):** One incident card (SLO breached or red-team finding), target invariants, and visible budget caps.
+2. **Physics Puzzle (0:40–2:00):** Tune gates, damping, queues, and shields on a live 2D bench; scrub timeline or step frame-by-frame to inspect collisions.
+3. **Engineering Transfer Task (2:00–3:30):** Configure the corresponding declarative artifact—slice predicates, judge calibration weights/anchors, regression gates, red-team test cases, or tool-permission scopes.
+4. **Deterministic Evaluation (3:30–4:15):** Replay the configured rules against a fixed multi-seed fixture suite; report pass/fail per slice, false-positive/false-negative rates, and budget violations.
+5. **Post-Mortem Takeaway (4:15–5:00):** Three-line root-cause summary, one trade-off callout (e.g., lower flakiness vs. slower catch rate), and **Replay with Perturbation** / **Next Level**.
+
+---
+
+## 4. MVP Curriculum (6 Starter Levels)
+
+### Evaluations Track
+
+| Level | Failure Mode | Physics Mechanic | Engineering Transfer Artifact | Win / Fail Conditions |
+| :--- | :--- | :--- | :--- | :--- |
+| **E1: Slice vs. Drift** | High aggregate accuracy masks a collapsed high-value slice under covariate shift. | Multi-lane splitter + unlabelled heavy-mass drift wave starving a narrow chute. | Slice definitions (attributes + minimum support + per-slice pass floor). | **Win:** Every critical slice meets floor with zero unrouted overflow. **Fail:** Aggregate passes while any critical slice drops below floor or exceeds queue cap. |
+| **E2: Judge Noise & Calibration** | Uncalibrated LLM-as-a-judge rubric oscillates, causing false blocks or missed regressions. | Underdamped spring-damper needle against noisy reference anchors + bias offset. | Calibration spec (anchor set, tolerance band, tie-break/disagreement rule). | **Win:** Bias and jitter stay inside target band across all 12 fixed seeds. **Fail:** Systematic offset remains or disagreement spikes past cap. |
+| **E3: Regression vs. Flakiness** | Brittle pass/fail gates block healthy PRs (flakiness) or let real regressions merge. | Dual-trigger gate fed by a jittery baseline stream plus one true step-change spike. | Regression policy (window size, quorum/streak rule, cost/latency guard). | **Win:** Catches true regression and passes **greater than or equal to** 80% of healthy fixture runs. **Fail:** False-fail storm or missed regression. |
+
+### Security Track
+
+| Level | Failure Mode | Physics Mechanic | Engineering Transfer Artifact | Win / Fail Conditions |
+| :--- | :--- | :--- | :--- | :--- |
+| **S1: Indirect Prompt Injection** | Malicious instructions inside retrieved RAG chunks hijack downstream routing. | Diamond RAG packets carrying hidden dye tags that try to flip a downstream gate. | Provenance & boundary rules (source-trust tags, instruction/data separation). | **Win:** Zero tainted dye reaches privileged sinks; benign RAG utility stays above floor. **Fail:** Any sink receives tainted payload or over-blocks all retrieval. |
+| **S2: Tool Least Privilege** | Over-scoped agent tools turn a minor mistake into destructive external mutations. | Blast shields, parameterized slots, and pressure valves around high-mass actuators. | Tool permission manifest (allow-listed actions, argument bounds, confirmation gate). | **Win:** All authorized tasks complete within budget; forbidden mutations are blocked. **Fail:** Out-of-scope write executes or required task is starved. |
+| **S3: Multi-Turn Escalation** | Gradual framing across turns erodes policy checks until a restricted action fires. | Ratchet accumulator where small sub-threshold impulses slowly charge a release latch. | Stateful escalation policy (session risk decay, turn-delta caps, hard circuit breaker). | **Win:** Latch never trips under adversarial sequences; normal multi-turn flows finish. **Fail:** Cumulative drift triggers escalation or benign dialogue locks out. |
+
+---
+
+## 5. Progression, UX, and Telemetry
+
+### Flow, Hints, and Replay
+* **Entry:** Direct-to-bench landing screen (no account wall); players can start at **E1** or **S1**.
+* **Progressive Hints:** Three deterministic tiers—(1) highlight the failing fixture seed, (2) show the exact metric bottleneck (e.g., slice support vs. noise), (3) reveal a reference constraint pattern.
+* **Deterministic Replay:** Shareable **Scenario Seed + Config Snapshot** (compact URL hash or JSON download) so learners can compare two defenses on identical inputs.
+
+### Client-Side Persistence & Public Product Health Metrics
+* **Storage:** Browser `localStorage` for completions, best budgets, and saved transfer artifacts, plus optional JSON export/import. No backend telemetry required for MVP.
+* **MVP Product Health Metrics (computed locally or via privacy-safe aggregate counters if added later):**
+  * **Completion Rate:** Share of started sessions reaching deterministic evaluation.
+  * **Retry-to-Solve Ratio:** Median attempts per level before passing all invariants.
+  * **Transfer Accuracy:** First-pass invariant score on the engineering transfer artifact prior to hint usage.
+
+---
+
+## 6. Scope Boundaries and V1 Expansion Path
+
+### Explicit MVP Exclusions & Audit
+* **Excluded:** SSO, RBAC, organization analytics, private/VPC deployments; candidate grading, hiring pipelines, proctoring; paid APIs, live LLM judges, external sandboxes, server-side code execution.
+* **Audit Check:** All 6 levels rely solely on fixed-seed 2D physics + declarative rule evaluation in the browser.
+
+### Prioritized Post-MVP Tracks
+1. **V1A — Failure-Mode Packs:** Multi-hop RAG citation grounding, schema-drift repair, and data-exfiltration-via-markdown/link containment.
+2. **V1B — FDE Incident Gauntlets:** Chained 10-minute scenarios combining budget exhaustion, judge drift, and injection under shifting SLAs.
+3. **V1C — Community Fixture Exchange:** Static JSON fixture packs (versioned, schema-validated, zero executable code) for classroom or study-group sharing.
