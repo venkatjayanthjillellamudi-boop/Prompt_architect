@@ -1,0 +1,56 @@
+{
+  "benchmark_id": "001-rag-cag-telugu",
+  "framework_tag": "v0.1.0",
+  "framework_skill_blob_sha": "16c5a927208f254d7b5a56649f0c0d7daab60dba",
+  "evidence": [
+    {
+      "file": "evidence/A_baseline.pdf",
+      "role": "Baseline input and generated script",
+      "sha256": "e8e265731333f8c9f692ce3bd0e0bc920ad19165381bef18c6bbae414660dabd",
+      "original_sha256": "02d4c202a042654bc813c341d25ca295388d40196b2e2e2acfdfb9d7c7349cdc",
+      "original_page_count": 2,
+      "redacted_private_url_occurrences": 3
+    },
+    {
+      "file": "evidence/architect_01.pdf",
+      "role": "Prompt Architect input and first generated prompt",
+      "sha256": "7fc08c4759c04a12a9ca355137907ecb9f0dd6c5940efd64d5abe8d3b9a56bad",
+      "original_sha256": "568b9f6931cecc36f59c6820f2e4a829680f4d6a9854f1bf646e57beb2381fa5",
+      "original_page_count": 3,
+      "redacted_private_url_occurrences": 4
+    },
+    {
+      "file": "evidence/B_primary.pdf",
+      "role": "Full generated prompt plus assumptions and copied footer artifacts; generated script",
+      "sha256": "7c1e59f183bc5580c9d8824c3ed148fcd6aa00da30eebc90d269e3a8d0274565",
+      "original_sha256": "70490eaf99bb6a51601803c22576672746ce52ce879866c63e8abd992584d1f4",
+      "original_page_count": 2,
+      "redacted_private_url_occurrences": 5
+    },
+    {
+      "file": "evidence/architect_02.pdf",
+      "role": "Second Prompt Architect run",
+      "sha256": "0ff4dca922e9b780f7224e97d3faad10742c1a8e5f40a6ecb44be40a0d4d758f",
+      "original_sha256": "b4028998f47d78d6e3e79a8fdc120d7f8d5e815cb7c1a86435246756471169c5",
+      "original_page_count": 3,
+      "redacted_private_url_occurrences": 4
+    },
+    {
+      "file": "evidence/B_truncated_excluded.pdf",
+      "role": "Truncated second generated prompt and exploratory response; excluded from primary score",
+      "sha256": "27756ededf4269768edfb5089de1eb1336c009dc1faf4f66338f8996c777c884",
+      "original_sha256": "dad9e5df5a4ff5ff1c608509fc497f821fc071caa95b35c87f6111b2ab2232c6",
+      "original_page_count": 2,
+      "redacted_private_url_occurrences": 3
+    },
+    {
+      "file": "evidence/script_review_excluded.pdf",
+      "role": "User-supplied earlier script followed by a review; not generation evidence",
+      "sha256": "ecda076ce9e3086d870fe40c3074f0e8f570223e329d2835507c8b8b15694507",
+      "original_sha256": "3cc4525b0ef35240698687d2358a2f88134db85aa4354e2fe8ffc7d6bcb531a0",
+      "original_page_count": 2,
+      "redacted_private_url_occurrences": 3
+    }
+  ],
+  "normalization": "Whitespace normalization, PDF line-wrap hyphen repair, removal of print headers/footers for prompt comparison. Original hashes are recorded for private source custody; they do not independently authenticate the exports."
+}
