@@ -1,0 +1,85 @@
+{
+  "benchmark_id": "benchmark-002",
+  "date": "2026-12-22",
+  "task": "Education / history video pipeline separation and maintainability planning",
+  "skill": {
+    "tag": "v0.1.0",
+    "repository": "https://github.com/venkatjayanthjillellamudi-boop/Prompt_architect",
+    "path": "SKILL.md",
+    "git_blob_sha": "16c5a927208f254d7b5a56649f0c0d7daab60dba",
+    "mode": "Quick",
+    "observed_delivery": "Explicit pasted skill instructions; native installation/invocation not evidenced"
+  },
+  "comparison": {
+    "same_original_brief_after_normalization": true,
+    "pasted_skill_matches_tagged_release_after_normalization": true,
+    "generated_prompt_matches_B_input_after_normalization": true,
+    "normalization": "Remove printed page headers/footers, separate prompt/response delimiters and outer output code fence, omit initial YAML delimiter for skill, strip whitespace and discretionary soft hyphens. Text equivalence only.",
+    "gemini_model_version": null,
+    "gemini_settings": null,
+    "automatic_skill_activation_state": null,
+    "repeated_trials": 0,
+    "evaluation": "Manual unblinded ChatGPT review of one pair; five pre-agreed 20-point dimensions",
+    "scores": {
+      "architecture": {
+        "A": 17,
+        "B": 18
+      },
+      "dependency_management": {
+        "A": 16,
+        "B": 18
+      },
+      "preservation": {
+        "A": 15,
+        "B": 17
+      },
+      "testing_migration": {
+        "A": 12,
+        "B": 13
+      },
+      "documentation_maintainability": {
+        "A": 18,
+        "B": 18
+      },
+      "total": {
+        "A": 78,
+        "B": 84
+      }
+    },
+    "implementation_executed_or_verified": false,
+    "cost_latency_measured": false
+  },
+  "redaction": "Remove private Gemini chat URLs, all link annotations and PDF metadata. Preserve remaining text; verify extraction equivalence ignoring whitespace.",
+  "evidence": [
+    {
+      "original_filename": "baseline_bernch002.pdf",
+      "original_sha256": "b4bcc7fe4d8588ebacde231354cb1ecf61dd95fe350db81ad1aeea47df5ce990",
+      "published_filename": "evidence/A_baseline.pdf",
+      "published_sha256": "91288558a857d6c3c8c952b786684cbe375e90557a551eadd70711d3ea4d679e",
+      "pages": 3,
+      "private_url_occurrences_removed": 4,
+      "link_annotations_removed": 1,
+      "non_url_text_whitespace_normalized_matches_original": true
+    },
+    {
+      "original_filename": "architect002.pdf",
+      "original_sha256": "7e3c40b6ffb84843c074f0420402a35b1fd27633d187741cd63f534a9672c46f",
+      "published_filename": "evidence/architect_01.pdf",
+      "published_sha256": "dfd3a244c26facc377a8587b020720558ffd374852d4b28353dd21b55ca73161",
+      "pages": 4,
+      "private_url_occurrences_removed": 5,
+      "link_annotations_removed": 1,
+      "non_url_text_whitespace_normalized_matches_original": true
+    },
+    {
+      "original_filename": "improve 002.pdf",
+      "original_sha256": "7dd088f1d57a8d89382bfb57d5005488fc61c3ea89ceebe2e4ffeb3e56a34711",
+      "published_filename": "evidence/B_enhanced.pdf",
+      "published_sha256": "99d374e074805ca49143c9444747f40b6047e7871c22c65e0ef6db8addb8cad0",
+      "pages": 4,
+      "private_url_occurrences_removed": 5,
+      "link_annotations_removed": 1,
+      "non_url_text_whitespace_normalized_matches_original": true
+    }
+  ]
+}
