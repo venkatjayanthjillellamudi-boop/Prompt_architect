@@ -2,14 +2,17 @@
 
 This suite is a **starting benchmark**, not a published measurement or proof of superiority.
 
-## Evaluate two distinct things
+## Evaluate three distinct things
 
 1. **Architect behavior:** Did it ask the right questions, retain requirements, avoid inventing facts and deliver a usable prompt?
 2. **Downstream effectiveness:** Did the resulting prompt make a target model produce a better result than the original rough request?
+3. **Execution continuity (V2.1):** During an authorized task, does the assistant retain the initial objective, preserve verified work, diagnose failures, stop unproductive retries and demonstrate end-to-end completion?
 
 For architect behavior, run each case in a new conversation with the current SKILL.md instructions. Give consistent answers to discovery questions; document those answers in the transcript. For cases requiring clarification, inspect the first response and follow through to a final prompt when applicable.
 
 For downstream effectiveness, choose representative tasks with objectively checkable deliverables. Compare the original user request against the architect-generated prompt using the same target model/version and equivalent factual inputs, context/tool access, limits and settings. Supply both variants the same verified facts obtained in discovery so the comparison isolates prompt design. Separately measure end-to-end discovery value if useful.
+
+For execution continuity, use a controlled multi-turn task with known acceptance criteria and a reproducible blocker or conflicting stage contract. Feed each variant equivalent evidence and follow-up messages. Record whether the assistant notices the failure, changes strategy, retains verified progress and resumes the remaining work; distinguish the simulated response from an actual executed end-to-end check. Track repeated unsuccessful attempts, requirement retention, user interventions, unnecessary tool calls and completion status. Use fresh synthetic cases or authorized, suitably anonymized evidence.
 
 Run multiple repetitions (three is a practical minimum starting point; use more for important conclusions). Alternate variant order or blind human graders where practical. Keep failure transcripts, costs, latency, and clarification count. Avoid using only training/examples as evaluation cases; add held-out cases from real usage.
 
@@ -51,6 +54,6 @@ Failures and limitations:
 
 ## Coverage and limitations
 
-The included cases cover vague and complete briefs, simple tasks, missing tools, conflicts, untrusted instructions, revision and sensitive autonomy. They are starting fixtures, not a representative sample of all users or models. Add held-out realistic cases before making performance claims.
+The included cases cover vague and complete briefs, simple tasks, missing tools, conflicts, untrusted instructions, revision, sensitive autonomy and synthetic execution-continuity scenarios. The new fixtures are unscored test inputs, not successful benchmark runs. They are starting fixtures, not a representative sample of all users or models. Add held-out realistic cases before making performance claims.
 
-The local structural checks validate files and evaluation fixture integrity, not response quality. No API keys or automated LLM judge are included.
+The historical benchmark results from v0.1.0 do not establish V2.1 effectiveness. The local structural checks validate files and evaluation fixture integrity, not response quality. No API keys or automated LLM judge are included.
