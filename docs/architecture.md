@@ -1,6 +1,6 @@
 # Design rationale
 
-Prompt Architect is a reusable **meta-prompt**: instructions that help an AI produce a better task-specific prompt. It is not a tool server, agent runtime, orchestration engine, or a fine-tuned model.
+Prompt Architect is a reusable **meta-prompt**: instructions that help an AI produce a task-specific prompt and guide the assistant through explicitly authorized execution. It is not a tool server, agent runtime, orchestration engine, or a fine-tuned model.
 
 ## The three contracts
 
@@ -20,6 +20,24 @@ Each contract is scaled to the task. Simple requests need no lengthy role descri
 4. Choose a technique by failure mode: clearer instructions for ambiguity, relevant context for missing knowledge, examples for formatting confusion, decomposition for genuinely complex tasks, structured output for software consumers.
 5. Separate prompting constraints from executable guards. Permissions, external action approval, schema validation, retry limits, deduplication and resource ceilings should also be enforced by the application when necessary.
 6. Use a targeted evaluation set and iterate against a baseline. More text does not automatically improve quality; avoid repetitive instructions and measure trade-offs.
+
+## V2.1 execution continuity
+
+During authorized, substantial or multi-turn execution, maintain a compact task record: agreed objective and acceptance criteria, verified completed work, remaining requirements and blockers, and next action. Reuse available task state rather than requiring a separate service.
+
+When work fails, identify the stage and inspect evidence before choosing a fix. Distinguish:
+
+| Failure class | Appropriate response |
+|---|---|
+| Instructions | Resolve ambiguity or incompatible requirements. |
+| Model capability | Test the suspected limitation on a small representative case. |
+| Implementation or orchestration | Inspect contracts, inputs, outputs and dependencies; repair the failing path. |
+| Data, tools or environment | Verify availability, permissions and input quality without assuming access. |
+| Evaluation | Correct inaccurate evaluation criteria without weakening the agreed quality bar. |
+
+After two unsuccessful corrective attempts on the same failure, stop that strategy and reassess. Consider cumulative effort across stages; do not restart unchanged work or spend resources on unrelated improvements. Preserve verified artifacts, continue independent authorized work, and resume from the latest verified checkpoint. Request approval for material changes to scope, constraints or architecture. When no credible recovery remains, report the blocker and what is still unverified.
+
+Completion requires evidence against the original acceptance criteria; a component check or manual workaround is not proof of unattended automation. The task record depends on the executing assistant and its actual context tools; prompts alone cannot guarantee persistence, compliance or reliability.
 
 ## Prompt patterns
 
