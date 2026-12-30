@@ -1,15 +1,25 @@
 # Prompt Architect
 
-**Turn a rough idea into a clear, executable, testable prompt.**
+**Turn a rough idea into a clear, executable, testable prompt — and stay focused on the outcome.**
 
-Prompt Architect is a model-agnostic requirements-to-prompt workflow. It interviews you only when needed, understands existing work, resolves ambiguity and produces a prompt you can hand to an AI assistant. It does not assume that longer prompts, extra agents, or more tools make a result better.
+Prompt Architect is a model-agnostic requirements-to-prompt workflow. It interviews you only when needed, understands existing work, resolves ambiguity and produces a prompt you can hand to an AI assistant. It does not assume that longer prompts, extra agents, or more tools make a result better. When the user authorizes execution, it also guides the assistant to maintain the agreed objective, recover from failures and verify completion.
+
+## V2.1 — execution reliability update
+
+- Keep the original goal, acceptance criteria, verified progress, blockers and next action in a compact task record.
+- Audit existing instructions and observed behavior rather than inventing missing requirements.
+- Diagnose instruction conflicts, model limitations, workflow defects, tool/data constraints and evaluation failures before applying fixes.
+- Stop unproductive retry strategies, preserve completed work and resume from the last verified checkpoint.
+- Verify the whole deliverable against the original requirements; distinguish partial results from end-to-end success.
+
+V2.1 is an iterative development update, not a demonstrated reliability guarantee. The published benchmark results below are from the earlier v0.1.0 framework; they are not V2.1 performance measurements.
 
 ## Quick start (no dependencies)
 
 1. Open [SKILL.md](SKILL.md).
 2. Copy the instructions starting with the `# Prompt Architect` heading into a new chat; append your request.
 3. Answer relevant discovery questions, or ask for **Quick mode**.
-4. Copy the resulting prompt into the assistant that will execute it.
+4. Copy the resulting prompt into the assistant that will execute it, or authorize execution in the current chat. For substantial work, keep the original goal and acceptance criteria active until completion.
 
 Example request:
 
@@ -30,17 +40,26 @@ flowchart TD
     F --> G{Quality gate}
     G -->|Fix omissions| F
     G -->|Ready| H[Copy-ready prompt]
-    H --> I[Execute separately and evaluate actual results]
-    I --> J[Refine against baseline]
+    H --> I{Execution authorized?}
+    I -->|No| J[Hand off prompt]
+    I -->|Yes| K[Execute against agreed objective and task record]
+    K --> L{Blocked?}
+    L -->|Yes| M[Diagnose cause and choose bounded recovery]
+    M --> N{Credible recovery within scope?}
+    N -->|Yes| K
+    N -->|No| O[Preserve progress and report blocker]
+    L -->|No| P{All acceptance criteria verified?}
+    P -->|No| K
+    P -->|Yes| Q[Deliver result and request acceptance when appropriate]
 ```
 
-The workflow explicitly separates **prompt creation**, **project execution**, and **evidence of success**.
+The workflow explicitly separates **prompt creation**, **authorized project execution**, and **evidence of success**. Task state is maintained in the conversation or authorized existing tracker; the skill does not provide an independent runtime or persistent storage.
 
 | Mode | When to use |
 |---|---|
 | Discover | You have a new idea or vague requirements. |
 | Quick | You have a sufficient brief or need an immediate conditional prompt. |
-| Audit | You want to diagnose and improve an existing prompt. |
+| Audit | You want to diagnose and improve an existing prompt or workflow using the available evidence. |
 
 ## What's included
 
@@ -52,7 +71,7 @@ The workflow explicitly separates **prompt creation**, **project execution**, an
 - [Validation script](scripts/check_repo.py) — local structural integrity checks with no third-party dependencies.
 - [Unit tests](tests/test_check_repo.py) — check the local validation utilities.
 
-## Benchmark Results
+## Benchmark Results — v0.1.0 historical baseline
 
 | Benchmark | Task | Baseline | Prompt Architect | Change |
 |---|---|---:|---:|---:|
@@ -62,7 +81,7 @@ The workflow explicitly separates **prompt creation**, **project execution**, an
 
 All scores are out of 100 under task-specific rubrics. Each benchmark includes collected output evidence (chat exports or manually collected transcripts), evaluation details, limitations, and SHA-256 integrity checksums.
 
-These are preliminary, manually scored, unblinded single-task comparisons. Exact model/settings and other controls were not fully verified; results do not establish generalized superiority, native skill compatibility, or production readiness. The third benchmark also records a lower requirements-discovery subscore despite its higher overall score.
+These are preliminary, manually scored, unblinded single-task comparisons. Exact model/settings and other controls were not fully verified; results do not establish generalized superiority, native skill compatibility, or production readiness. The third benchmark also records a lower requirements-discovery subscore despite its higher overall score. No new comparative V2.1 result is claimed.
 
 ## Validate locally
 
@@ -73,7 +92,7 @@ python scripts/check_repo.py
 python -m unittest discover -s tests -v
 ```
 
-No network requests are made by these commands. Structural tests do not establish model quality. Follow the evaluation guide to compare plain requests against Prompt Architect-generated prompts on the same target model. Record model, version, outputs, ratings, and constraints. Report regressions and costs, not just averages.
+No network requests are made by these commands. Structural tests do not establish model quality. Follow the evaluation guide to compare plain requests against Prompt Architect-generated prompts on the same target model. Record model, version, outputs, ratings, and constraints. Report regressions and costs, not just averages. For V2.1, also test whether authorized multi-turn workflows preserve the original goal, recover from blockers and demonstrate actual completion.
 
 ## Quality commitments
 
@@ -83,6 +102,7 @@ No network requests are made by these commands. Structural tests do not establis
 - Define observable acceptance criteria and evidence.
 - Keep security enforcement in tools/application layers, not only in prompts.
 - Prefer adaptation and measured improvement over universal prompt formulas.
+- Prioritize remaining acceptance criteria; diagnose before retrying, preserve verified work and report blockers honestly.
 
 This is an evidence-informed framework, not a certified standard. No prompt guarantees factual accuracy, tool access, safe autonomy or perfect instruction following. Cross-model effectiveness must be assessed with further evaluations; the preliminary comparisons above do not establish general performance claims.
 
