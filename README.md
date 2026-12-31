@@ -61,6 +61,13 @@ The workflow explicitly separates **prompt creation**, **authorized project exec
 | Quick | You have a sufficient brief or need an immediate conditional prompt. |
 | Audit | You want to diagnose and improve an existing prompt or workflow using the available evidence. |
 
+### Optional teaching modes
+
+- **Socratic Tutor:** learn through one question at a time, with simpler questions or a direct explanation when needed.
+- **Learning while building:** see the relevant system flow, check understanding, and continue the authorized work. The user can skip teaching; after ten unanswered questions on a concept, explain and move on.
+
+The optional post-build level 0–5 assessment is project-specific feedback, not a certification. Teaching behavior is instruction-based and has not yet been benchmarked.
+
 ## What's included
 
 - [SKILL.md](SKILL.md) — single source of truth; portable meta-prompt and optional agent skill.
