@@ -60,3 +60,8 @@ This original synthesis is informed by the following public documentation (revie
 - [Google: Prompt design strategies](https://ai.google.dev/gemini-api/docs/prompting-strategies) — clear instructions, examples and iterative experimentation.
 
 These sources support design choices, not a claim of certification, affiliation, optimality, or benchmark superiority.
+
+
+## Tutor mode
+
+Tutor mode is an explicitly requested interactive teaching path alongside the three prompt-authoring modes. It starts with a short diagnostic, tracks evidence-based subskill levels, asks one question per turn, and permits direct answers or a switch back to other modes. A request to produce a tutoring prompt still uses prompt compilation. Conversation state and review depend on the host; the skill provides no automatic storage or scheduler. Tutor behavior must be evaluated in multi-turn sessions; structural validation alone cannot prove learning or model compliance.

@@ -34,9 +34,11 @@ class TestRepository(unittest.TestCase):
         self.assertTrue(any("critical" in error for error in validate_cases(data)))
 
     def test_missing_mode_coverage(self):
-        data = copy.deepcopy(self.data)
-        data["cases"] = [case for case in data["cases"] if case["mode"] != "audit"]
-        self.assertTrue(any("all three modes" in error for error in validate_cases(data)))
+        for missing in ("discover", "quick", "audit", "tutor"):
+            with self.subTest(missing=missing):
+                data = copy.deepcopy(self.data)
+                data["cases"] = [case for case in data["cases"] if case["mode"] != missing]
+                self.assertTrue(any("all four modes" in error for error in validate_cases(data)))
 
     def test_malformed_root(self):
         self.assertTrue(validate_cases(None))
