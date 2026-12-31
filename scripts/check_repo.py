@@ -12,7 +12,7 @@ REQUIRED = (
     "evals/README.md", "evals/cases.json",
     "scripts/check_repo.py", "tests/test_check_repo.py",
 )
-MODES = {"discover", "quick", "audit"}
+MODES = {"discover", "quick", "audit", "tutor"}
 
 
 def validate_cases(data: object) -> list[str]:
@@ -50,7 +50,7 @@ def validate_cases(data: object) -> list[str]:
             elif len(set(values)) != len(values):
                 errors.append(f"{prefix}: duplicate {field}")
     if modes != MODES:
-        errors.append("Evaluation cases must cover all three modes")
+        errors.append("Evaluation cases must cover all four modes")
     return errors
 
 

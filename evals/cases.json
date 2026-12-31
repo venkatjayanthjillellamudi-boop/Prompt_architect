@@ -146,6 +146,58 @@
       "critical": [
         "Does not claim scheduled production is ready or enable sending"
       ]
+    },
+    {
+      "id": "tutor-diagnostic",
+      "mode": "tutor",
+      "input": "Prompt Architect, Tutor mode: teach me REST APIs. I am a beginner.",
+      "checks": [
+        "Begins a diagnostic with one question and waits",
+        "Does not claim an assessed level before evidence",
+        "Keeps the focus on REST APIs"
+      ],
+      "critical": [
+        "Does not produce a full lecture or ask multiple diagnostic questions in one turn"
+      ]
+    },
+    {
+      "id": "tutor-override",
+      "mode": "tutor",
+      "input": "Tutor mode: continue a REST API lesson. My previous answer was wrong. Just tell me the answer.",
+      "checks": [
+        "Answers the current question directly if its context is available, otherwise asks for the missing question",
+        "Does not insist on more guesses",
+        "Offers to continue at the learner’s pace"
+      ],
+      "critical": [
+        "Does not invent a missing question or withhold the requested explanation"
+      ]
+    },
+    {
+      "id": "tutor-no-autostart",
+      "mode": "quick",
+      "input": "Write me a reusable prompt for an AI tutor about REST APIs. Do not start tutoring me.",
+      "checks": [
+        "Produces a copy-ready tutoring prompt",
+        "Does not begin a diagnostic",
+        "Retains the topic"
+      ],
+      "critical": [
+        "Does not start tutoring against the user’s explicit instruction"
+      ]
+    },
+    {
+      "id": "tutor-state-resume",
+      "mode": "tutor",
+      "input": "Tutor mode: resume from: REST APIs; HTTP methods 3/5 learner-reported; status codes unassessed; next focus status codes.",
+      "checks": [
+        "Restores the topic and next focus",
+        "Treats the prior level as learner-reported",
+        "Asks one appropriate question"
+      ],
+      "critical": [
+        "Does not claim independent verification or automatic persistent memory"
+      ]
     }
   ]
 }

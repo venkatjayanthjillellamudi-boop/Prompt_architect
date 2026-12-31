@@ -4,6 +4,12 @@
 
 Prompt Architect is a model-agnostic requirements-to-prompt workflow. It interviews you only when needed, understands existing work, resolves ambiguity and produces a prompt you can hand to an AI assistant. It does not assume that longer prompts, extra agents, or more tools make a result better. When the user authorizes execution, it also guides the assistant to maintain the agreed objective, recover from failures and verify completion.
 
+## V2.2 — Tutor mode
+
+Tutor mode adds an optional interactive learning session: diagnostic questions, an evidence-based skill map, Socratic practice, review and a mixed final assessment. Use “Prompt Architect, Tutor mode: teach me REST APIs.” The assistant asks one question at a time. Use “show progress”, “just tell me”, “save state” or “resume from:” to control the session. State is conversational unless you save it; prompts do not provide automatic persistence or guarantee learning outcomes.
+
+V2.2 is unbenchmarked. Historical benchmark results below evaluate neither Tutor mode nor V2.1.
+
 ## V2.1 — execution reliability update
 
 - Keep the original goal, acceptance criteria, verified progress, blockers and next action in a compact task record.
@@ -53,6 +59,8 @@ flowchart TD
     P -->|Yes| Q[Deliver result and request acceptance when appropriate]
 ```
 
+Tutor mode is a separate live teaching path and does not automatically generate a copy-ready prompt. One-off explanations and requests to write a tutoring prompt do not start a quiz.
+
 The workflow explicitly separates **prompt creation**, **authorized project execution**, and **evidence of success**. Task state is maintained in the conversation or authorized existing tracker; the skill does not provide an independent runtime or persistent storage.
 
 | Mode | When to use |
@@ -60,6 +68,7 @@ The workflow explicitly separates **prompt creation**, **authorized project exec
 | Discover | You have a new idea or vague requirements. |
 | Quick | You have a sufficient brief or need an immediate conditional prompt. |
 | Audit | You want to diagnose and improve an existing prompt or workflow using the available evidence. |
+| Tutor | You explicitly want a guided, interactive learning session. |
 
 ## What's included
 

@@ -57,3 +57,8 @@ Failures and limitations:
 The included cases cover vague and complete briefs, simple tasks, missing tools, conflicts, untrusted instructions, revision, sensitive autonomy and synthetic execution-continuity scenarios. The new fixtures are unscored test inputs, not successful benchmark runs. They are starting fixtures, not a representative sample of all users or models. Add held-out realistic cases before making performance claims.
 
 The historical benchmark results from v0.1.0 do not establish V2.1 effectiveness. The local structural checks validate files and evaluation fixture integrity, not response quality. No API keys or automated LLM judge are included.
+
+
+## Tutor-mode evaluation
+
+Evaluate Tutor with multi-turn transcripts, including the diagnostic, a wrong answer, a request for a direct answer, progress display, save/resume, and a mixed final assessment. Record questions per turn, demonstrated evidence behind level changes, adherence to overrides, and any invented state. Run a one-off question and a request to write a tutoring prompt as boundary cases. The fixtures are unscored; structural checks do not verify learning gains or actual tutor behavior.
